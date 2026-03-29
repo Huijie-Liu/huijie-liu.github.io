@@ -8,7 +8,7 @@ categories = ["Learning"]
 series = ["Learning Path"]
 slug = "sparse-convolution"
 summary = "解释稀疏卷积如何借助坐标哈希和 Rulebook 只计算有效位置，提升点云与体素数据处理效率。"
-cover = { image = "assets/rulebook-overview.png", alt = "Sparse convolution rulebook overview" }
+cover = { image = "assets/rulebook-overview.webp", alt = "Sparse convolution rulebook overview" }
 +++
 
 # 稀疏卷积

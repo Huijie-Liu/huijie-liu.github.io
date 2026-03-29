@@ -8,7 +8,7 @@ categories = ["Learning"]
 series = ["Learning Path"]
 slug = "intrinsic-extrinsic-camera-parameters"
 summary = "梳理相机内参、外参、坐标系变换和成像流程，帮助快速建立相机模型直觉。"
-cover = { image = "assets/camera-coordinate-systems.png", alt = "Camera coordinate systems overview" }
+cover = { image = "assets/camera-coordinate-systems.webp", alt = "Camera coordinate systems overview" }
 +++
 
 # 相机的外参和内参

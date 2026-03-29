@@ -8,7 +8,7 @@ categories = ["Learning"]
 series = ["Learning Path"]
 slug = "3dgs"
 summary = "从采集、位姿估计、训练到渲染，系统梳理 3D Gaussian Splatting 的核心原理与工程流程。"
-cover = { image = "assets/3dgs-overview.png", alt = "3D Gaussian Splatting overview" }
+cover = { image = "assets/3dgs-overview.webp", alt = "3D Gaussian Splatting overview" }
 +++
 
 # 3DGS

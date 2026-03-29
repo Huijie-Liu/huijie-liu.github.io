@@ -14,7 +14,7 @@ pagination:
   pagerSize: 10
 
 # 主要内容区域
-mainsections: ["posts", "papermod"]
+mainsections: ["posts"]
 
 # -----------------------------------------------------------------------------
 # Hugo 功能开关
@@ -59,18 +59,24 @@ languages:
       series: series
     menu:
       main:
+        - name: About
+          url: about/
+          weight: 10
         - name: Archive
           url: archives
-          weight: 10
+          weight: 20
+        - name: Series
+          url: series/
+          weight: 30
         - name: Search
           url: search/
-          weight: 20
+          weight: 40
         - name: Tags
           url: tags/
-          weight: 30
-        # - name: FAQ
-        #   url: faq/
-        #   weight: 40
+          weight: 50
+        - name: FAQ
+          url: faq/
+          weight: 60
 
 # 输出格式
 outputs:
@@ -129,7 +135,7 @@ services:
 params:
   # 环境和SEO设置
   env: production # to enable google analytics, opengraph, twitter-cards and schema.
-  description: "Jay's tech blogs"
+  description: "A personal tech blog focused on deep learning, computer vision, graphics, and engineering notes."
   keywords:
     [
       "Deep Learning",
