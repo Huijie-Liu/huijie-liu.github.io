@@ -1,8 +1,8 @@
 ---
 title: "FAQ"
-# layout: "archives"
 url: "/faq"
-summary: "faq"
+description: "An interactive FAQ and chat page for Jay Tech readers."
+summary: "Interactive FAQ"
 ShowToc: false
 ---
 
@@ -67,41 +67,38 @@ ShowToc: false
 
 <script>
     document.getElementById('userInput').addEventListener('keypress', function(event) {
-        if (event.keyCode === 13) { // 13 是回车键的键码
-            event.preventDefault(); // 阻止默认行为（防止表单提交等）
-            ask(); // 调用发送消息的函数
+        if (event.keyCode === 13) {
+            event.preventDefault();
+            ask();
         }
     });
 
     async function ask() {
         const responses = document.getElementById('responses');
         const message = document.getElementById('userInput').value;
-        const threadIdInput = document.getElementById('threadId'); // 假设有一个隐藏的输入框用于存储 threadId
+        const threadIdInput = document.getElementById('threadId');
 
         if (!message.trim()) return;
         loadingIndicator.style.display = 'block';
 
         try {
-            // 准备请求体，如果有 threadId，则一起发送
             const requestBody = { message: message };
             if (threadIdInput.value) {
                 requestBody.threadId = threadIdInput.value;
             }
 
-            // 发送请求到 Cloud Function
             const response = await fetch('https://us-central1-jay-cloud-405910.cloudfunctions.net/openai_assistant', {
                 method: 'POST',
                 headers: {
-                    'Accept': '*/*', // 期望接收任何类型的响应
-                    'Accept-Encoding': 'gzip, deflate, br', // 可接受的内容编码
-                    'Connection': 'keep-alive', // 保持长连接
-                    'Content-Type': 'application/json', // 发送的数据类型为 JSON
-                    'User-Agent': 'Mozilla/5.0' // 设置 User-Agent
+                    'Accept': '*/*',
+                    'Accept-Encoding': 'gzip, deflate, br',
+                    'Connection': 'keep-alive',
+                    'Content-Type': 'application/json',
+                    'User-Agent': 'Mozilla/5.0'
                 },
                 body: JSON.stringify(requestBody)
             });
 
-            // 解析响应数据
             const data = await response.json();
             const assistantMessage = data.message;
             document.getElementById('threadId').value = data.thread_id;
@@ -109,11 +106,8 @@ ShowToc: false
             if (assistantMessage) {
                 responses.innerHTML += `<div class="message user-message"><strong>You:</strong> ${message}</div>`;
                 responses.innerHTML += `<div class="message assistant-message"><strong>Assistant:</strong> ${assistantMessage}</div>`;
-            } else {
-                console.error('No assistant message found');
             }
 
-            // 如果响应中包含 threadId，则保存它以供后续使用
             if (data.threadId) {
                 threadIdInput.value = data.threadId;
             }
@@ -121,8 +115,8 @@ ShowToc: false
             console.error('Error:', error);
         }
 
-        document.getElementById('userInput').value = ''; // 清空输入框
-        responses.scrollTop = responses.scrollHeight; // 滚动到底部
-        loadingIndicator.style.display = 'none'; // 隐藏加载提示
+        document.getElementById('userInput').value = '';
+        responses.scrollTop = responses.scrollHeight;
+        loadingIndicator.style.display = 'none';
     }
 </script>

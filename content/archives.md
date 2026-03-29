@@ -1,6 +1,6 @@
 ---
 title: "Archive"
 layout: "archives"
-# url: "/archives"
-summary: "archives"
+description: "Browse the complete archive of posts published on Jay Tech."
+summary: "Browse all posts"
 ---
