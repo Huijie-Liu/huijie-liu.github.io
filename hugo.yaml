@@ -101,7 +101,7 @@ privacy:
   vimeo:
     disabled: false
     simple: true
-  s:
+  x:
     disabled: false
     enableDNT: true
     simple: true
@@ -141,7 +141,7 @@ params:
     ]
   author: ["Huijie Liu"]
   # author: ["Me", "You"] # multiple authors
-  images: ["images/profile.png"]
+  images: ["images/profile.webp"]
 
   # 功能特性开关
   math: true
@@ -164,7 +164,7 @@ params:
     enabled: true
     title: "Jay Tech"
     subtitle: "👋 Hi, this is Jay. I'm documenting my learning notes in this blog."
-    imageUrl: "images/profile.png" # optional
+    imageUrl: "images/profile.webp" # optional
     imageTitle: "Jay" # optional
     imageWidth: 240 # custom size
     imageHeight: 240 # custom size

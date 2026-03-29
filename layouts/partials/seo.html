@@ -8,12 +8,9 @@
   <meta name="description" content="{{ .Title }} - {{ .Site.Title }}">
 {{- end -}}
 
-{{- if .Site.Params.keywords -}}
-  <meta name="keywords" content="{{ delimit .Site.Params.keywords ", " }}">
-{{- end -}}
-
-{{- if .Params.tags -}}
-  <meta name="keywords" content="{{ delimit .Params.tags ", " }}">
+{{- $keywords := .Params.tags | default .Site.Params.keywords -}}
+{{- if $keywords -}}
+  <meta name="keywords" content="{{ delimit $keywords ", " }}">
 {{- end -}}
 
 <!-- Open Graph / Facebook -->

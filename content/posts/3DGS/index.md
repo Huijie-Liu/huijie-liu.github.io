@@ -6,6 +6,9 @@ description = "深入探讨 3D 高斯分布（3D Gaussian Splatting）技术，�
 tags = ["Learning Note", "Deep Learning", "Computer Vision", "3DGS"]
 categories = ["Learning"]
 series = ["Learning Path"]
+slug = "3dgs"
+summary = "从采集、位姿估计、训练到渲染，系统梳理 3D Gaussian Splatting 的核心原理与工程流程。"
+cover = { image = "assets/3dgs-overview.png", alt = "3D Gaussian Splatting overview" }
 +++
 
 # 3DGS
@@ -103,7 +106,7 @@ series = ["Learning Path"]
 
     - $$C(p)=\sum_{i\in N}c_if_i^{2D}(p)\underbrace{\prod_{j=1}^{i-1}(1-f_j^{2D}(p))}_{transmittance}\quad(3)$$
 
-    - ![3DGS 处理流程](./assets/3dgs-process.gif)
+    - {{< video src="./assets/3dgs-process.mp4" poster="./assets/3dgs-overview.png" >}}3DGS 处理流程动画{{< /video >}}
 
 公式（3）描述了如何在一个像素中获得颜色值。要渲染整个图像，仍然需要遍历所有的H×W射线，就像在 NeRF 中一样。不过，这个过程更加轻量化：
 

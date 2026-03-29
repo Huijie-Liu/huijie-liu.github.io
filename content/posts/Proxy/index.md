@@ -5,6 +5,8 @@ draft = false
 description = "全面介绍正向代理和反向代理的概念、区别和应用场景，包括 SSH 端口转发的实际操作方法和配置技巧。"
 tags = ["Shell", "Proxy", "Network"]
 categories = ["Tools"]
+slug = "proxy"
+summary = "用直观方式说明正向代理、反向代理和 SSH 端口转发的区别与使用场景。"
 +++
 ## 正向代理、反向代理与SSH端口转发
 

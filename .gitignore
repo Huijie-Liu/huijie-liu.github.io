@@ -1,4 +1,4 @@
-# Hugo default public folder
+# Hugo build output (generated locally / in CI, never commit)
 /public/
 /resources/_gen/
 
@@ -98,3 +98,4 @@ sitemap.xml.gz
 .project
 .classpath
 .settings/
+CLAUDE.md

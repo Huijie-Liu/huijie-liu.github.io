@@ -6,18 +6,20 @@ description = "详细讲解计算机视觉中相机的内参和外参概念，�
 tags = ["Learning Note", "Graphics", "Computer Vision"]
 categories = ["Learning"]
 series = ["Learning Path"]
+slug = "intrinsic-extrinsic-camera-parameters"
+summary = "梳理相机内参、外参、坐标系变换和成像流程，帮助快速建立相机模型直觉。"
+cover = { image = "assets/camera-coordinate-systems.png", alt = "Camera coordinate systems overview" }
 +++
 
 # 相机的外参和内参
 
 # TLDR
 
-<aside>
+{{< callout type="info" >}}
 💡 **外参矩阵：**将点从世界坐标系转换到相机坐标系。
 
 **内参矩阵：**将点从相机坐标系转换到像素坐标系。
-
-</aside>
+{{< /callout >}}
 
 # 关键概念
 
@@ -29,7 +31,7 @@ series = ["Learning Path"]
 
 在成像过程中，主要使用三种坐标系：
 
-![Untitled](%E7%9B%B8%E6%9C%BA%E7%9A%84%E5%A4%96%E5%8F%82%E5%92%8C%E5%86%85%E5%8F%82%2036ff5bff299449a09b551c0176c76ee6/Untitled.png)
+![世界坐标系、相机坐标系、图像坐标系与像素坐标系示意图](./assets/camera-coordinate-systems.png)
 
 1. **世界坐标系（3D）**：这是一个固定的全局坐标系，用于描述场景中物体的绝对位置。
 2. **相机坐标系（3D）**：这是以相机为中心的坐标系，用于描述相对于相机的物体位置。
@@ -68,13 +70,13 @@ $\begin{pmatrix} u \\ v \\ 1 \end{pmatrix} = K \cdot P_c$
 
 1. **世界坐标系（3D）**
 
-   ![Untitled](%E7%9B%B8%E6%9C%BA%E7%9A%84%E5%A4%96%E5%8F%82%E5%92%8C%E5%86%85%E5%8F%82%2036ff5bff299449a09b551c0176c76ee6/Untitled%201.png)
+   ![世界坐标系示意图](./assets/world-coordinate-system.png)
 
 2. **相机坐标系（3D）**
 
-   ![Untitled](%E7%9B%B8%E6%9C%BA%E7%9A%84%E5%A4%96%E5%8F%82%E5%92%8C%E5%86%85%E5%8F%82%2036ff5bff299449a09b551c0176c76ee6/Untitled%202.png)
+   ![相机坐标系示意图](./assets/camera-coordinate-system.png)
 
-   ![Untitled](%E7%9B%B8%E6%9C%BA%E7%9A%84%E5%A4%96%E5%8F%82%E5%92%8C%E5%86%85%E5%8F%82%2036ff5bff299449a09b551c0176c76ee6/Untitled%203.png)
+   ![相机外参矩阵示意图](./assets/extrinsic-matrix.png)
 
    $\begin{pmatrix}X_C\\Y_C\\Z_C\\1\end{pmatrix}=\underbrace{\begin{pmatrix}R_{3\times3}&t_{3\times1}\\0_{1\times3}&1_{1\times1}\end{pmatrix}}_{(4\times4)}\begin{pmatrix}X_W\\Y_W\\Z_W\\1\end{pmatrix}\\\text{Camera Extrinsic Matrix}$
 
@@ -83,11 +85,11 @@ $\begin{pmatrix} u \\ v \\ 1 \end{pmatrix} = K \cdot P_c$
 
       > 这是一种有损变换，这意味着将点从相机坐标系投影到二维平面上是不可逆的（深度信息丢失）。
 
-      ![Untitled](%E7%9B%B8%E6%9C%BA%E7%9A%84%E5%A4%96%E5%8F%82%E5%92%8C%E5%86%85%E5%8F%82%2036ff5bff299449a09b551c0176c76ee6/Untitled%204.png)
+      ![针孔成像模型示意图](./assets/pinhole-model.png)
 
    2. **确定坐标**：点的X和Y坐标被投影到二维平面上。二维平面距离相机为 f（焦距）。投影 $( X_i, Y_i )$ 可以通过相似三角形法则找到（进入和离开相机中心的光线与x轴和y轴的角度相同，分别为 $\alpha$ 和 $\beta$ ）。
 
-      ![Untitled](%E7%9B%B8%E6%9C%BA%E7%9A%84%E5%A4%96%E5%8F%82%E5%92%8C%E5%86%85%E5%8F%82%2036ff5bff299449a09b551c0176c76ee6/Untitled%205.png)
+      ![相似三角形投影关系示意图](./assets/similar-triangles-projection.png)
 
       $\begin{pmatrix}X_i\\Y_i\\Z_C\end{pmatrix}=\begin{pmatrix}f&0&0&0\\0&f&0&0\\0&0&1&0\end{pmatrix}\begin{pmatrix}X_C\\Y_C\\Z_C\\1\end{pmatrix}$
 4. **像素坐标系（2D）**
@@ -96,9 +98,9 @@ $\begin{pmatrix} u \\ v \\ 1 \end{pmatrix} = K \cdot P_c$
       1. 像素坐标系 $[u, v]$ 表示通过将图像坐标系中的点离散化而得到的整数值。
       2. 像素坐标系的原点在左上角，因此除了离散化之外，还需要一个平移操作 $(c_x, c_y)$。
 
-      ![Untitled](%E7%9B%B8%E6%9C%BA%E7%9A%84%E5%A4%96%E5%8F%82%E5%92%8C%E5%86%85%E5%8F%82%2036ff5bff299449a09b551c0176c76ee6/Untitled%206.png)
+      ![像素坐标系示意图](./assets/pixel-coordinate-system.png)
 
-      ![Untitled](%E7%9B%B8%E6%9C%BA%E7%9A%84%E5%A4%96%E5%8F%82%E5%92%8C%E5%86%85%E5%8F%82%2036ff5bff299449a09b551c0176c76ee6/Untitled%207.png)
+      ![像素坐标系平移示意图](./assets/pixel-coordinate-system-shift.png)
 
       $\begin{pmatrix}u\\v\\w\end{pmatrix}=\begin{pmatrix}1/\rho_u&0&c_x\\0&1/\rho_v&c_y\\0&0&1\end{pmatrix}\begin{pmatrix}X_i\\Y_i\\Z_C\end{pmatrix}$
 
@@ -106,7 +108,7 @@ $\begin{pmatrix} u \\ v \\ 1 \end{pmatrix} = K \cdot P_c$
 
       > 有时，二维图像平面不是矩形，而是倾斜的，即X轴和Y轴之间的角度不是90度。在这种情况下，在进行从图像到像素坐标系的变换之前，需要进行另一个变换将点从理想的矩形平面转换到倾斜平面。
 
-      ![Untitled](%E7%9B%B8%E6%9C%BA%E7%9A%84%E5%A4%96%E5%8F%82%E5%92%8C%E5%86%85%E5%8F%82%2036ff5bff299449a09b551c0176c76ee6/Untitled%208.png)
+      ![倾斜图像平面示意图](./assets/skewed-image-plane.png)
 
       $\binom{x_{skew}}{y_{skew}}=\begin{pmatrix}1&-\cot(\theta)\\0&1/_{\sin(\theta)}\end{pmatrix}\binom{x}{y}$
 
@@ -118,7 +120,7 @@ $\begin{pmatrix} u \\ v \\ 1 \end{pmatrix} = K \cdot P_c$
 2. **相机到图像（Camera-to-Image）**：3D到2D的投影。有信息丢失，取决于相机模型及其参数（如针孔模型、f-theta等）。
 3. **图像到像素（Image-to-Pixel）**：2D到2D的投影。从连续到离散。包括量化和原点移动。
 
-![Untitled](%E7%9B%B8%E6%9C%BA%E7%9A%84%E5%A4%96%E5%8F%82%E5%92%8C%E5%86%85%E5%8F%82%2036ff5bff299449a09b551c0176c76ee6/Untitled%209.png)
+![相机成像变换流程总结图](./assets/transform-summary.png)
 
 ## 参数
 
