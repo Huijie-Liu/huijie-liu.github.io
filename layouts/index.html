@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="{{ .Site.Language.Lang }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ .Title | default .Site.Title }}</title>
+  <meta name="description" content="{{ .Site.Params.description }}">
+  <meta name="author" content="{{ .Site.Params.author }}">
+  <link rel="canonical" href="{{ .Permalink }}">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="{{ .Title }}">
+  <meta property="og:description" content="{{ .Site.Params.description }}">
+  <meta property="og:url" content="{{ .Permalink }}">
+  <meta name="twitter:card" content="summary">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#111111" media="(prefers-color-scheme: dark)">
+  <style>
+    :root {
+      color-scheme: light dark;
+      --bg: #ffffff;
+      --fg: #111111;
+      --muted: #666666;
+      --rule: #e3e3e3;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root { --bg: #0e0e0e; --fg: #ececec; --muted: #9a9a9a; --rule: #2a2a2a; }
+    }
+    * { box-sizing: border-box; }
+    html { -webkit-text-size-adjust: 100%; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--fg);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      font-size: 17px;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+    main {
+      max-width: 36rem;
+      margin: 0 auto;
+      padding: clamp(5rem, 22vh, 12rem) 1.5rem 3rem;
+    }
+    h1 {
+      margin: 0 0 0.75rem;
+      font-size: clamp(1.5rem, 3vw, 1.75rem);
+      font-weight: 650;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+    }
+    .bio p { margin: 0 0 1.5rem; color: var(--muted); }
+    .bio a { color: var(--fg); }
+    .links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.25rem 1.25rem;
+      font-size: 0.95rem;
+    }
+    .links a {
+      color: var(--fg);
+      text-decoration: none;
+      border-bottom: 1px solid var(--rule);
+      padding-bottom: 1px;
+      transition: border-color 0.15s ease;
+    }
+    .links a:hover { border-color: var(--fg); }
+    a:focus-visible { outline: 2px solid #3b82f6; outline-offset: 3px; border-radius: 2px; }
+  </style>
+  {{- $person := dict "@context" "https://schema.org" "@type" "Person" "name" .Title "url" .Permalink "sameAs" (apply .Params.links "index" "." "url") }}
+  <script type="application/ld+json">{{ $person | jsonify | safeJS }}</script>
+</head>
+<body>
+  <main>
+    <h1>{{ .Title }}</h1>
+    <div class="bio">{{ .Content }}</div>
+    {{- with .Params.links }}
+    <nav class="links" aria-label="Links">
+      {{- range . }}
+      <a href="{{ .url }}" rel="me">{{ .name }}</a>
+      {{- end }}
+    </nav>
+    {{- end }}
+  </main>
+</body>
+</html>
