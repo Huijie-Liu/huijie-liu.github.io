@@ -19,7 +19,7 @@ Huijie Liu (Jay) 的个人主页 —— 一个手写的极简单页，无框架�
 ## 修改内容
 
 - 名字、简介、链接：直接改 `index.html` 里的 `<section class="hero">`
-- 配色与样式：`index.html` 顶部的 `:root` 变量（含 `[data-theme="dark"]` 深色配色）
+- 配色与样式：`index.html` 顶部的 `:root` 变量（固定浅色主题，无日夜间切换）
 - 时区显示：脚本里的 `timeZone: 'Asia/Shanghai'`，页脚文字里的 `Beijing`
 
 ## 本地预览
