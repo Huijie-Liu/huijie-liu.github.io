@@ -1,0 +1,371 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Huijie Liu</title>
+  <meta name="description" content="Huijie Liu — deep learning, computer vision, and 3D graphics.">
+  <meta name="author" content="Huijie Liu">
+  <link rel="canonical" href="https://huijie-liu.github.io/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Huijie Liu">
+  <meta property="og:description" content="Deep learning, computer vision, and 3D graphics.">
+  <meta property="og:url" content="https://huijie-liu.github.io/">
+  <meta name="twitter:card" content="summary">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <meta name="theme-color" content="#f7f6f3">
+  <script>
+    (function () {
+      var t = null;
+      try { t = localStorage.getItem('theme'); } catch (e) {}
+      if (t !== 'light' && t !== 'dark') {
+        t = window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      }
+      document.documentElement.dataset.theme = t;
+    })();
+  </script>
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"Person","name":"Huijie Liu","url":"https://huijie-liu.github.io/","sameAs":["https://github.com/Huijie-Liu","https://open.spotify.com/user/8tsoedhe3qdlvi0ovenu5y1uu"]}
+  </script>
+  <style>
+    :root {
+      --bg: #f7f6f3;
+      --fg: #121417;
+      --muted: #62676e;
+      --line: rgba(18, 20, 23, 0.14);
+      --glass: rgba(255, 255, 255, 0.55);
+      --accent: #2563eb;
+      --blob-1: #b9d0ff;
+      --blob-2: #ffd4bd;
+      --blob-3: #c3ecdc;
+      --blob-o: 0.62;
+      --spot: rgba(37, 99, 235, 0.07);
+    }
+    :root[data-theme="dark"] {
+      --bg: #08090b;
+      --fg: #f2f3f5;
+      --muted: #8b929c;
+      --line: rgba(255, 255, 255, 0.14);
+      --glass: rgba(255, 255, 255, 0.035);
+      --accent: #60a5fa;
+      --blob-1: #1f3f9e;
+      --blob-2: #5b2a7a;
+      --blob-3: #0d5a55;
+      --blob-o: 0.42;
+      --spot: rgba(96, 165, 250, 0.08);
+    }
+
+    * { box-sizing: border-box; }
+    html { -webkit-text-size-adjust: 100%; background: var(--bg); }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      min-height: 100svh;
+      display: flex;
+      flex-direction: column;
+      background: var(--bg);
+      color: var(--fg);
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, "Helvetica Neue", Arial, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      transition: background-color 0.4s ease, color 0.4s ease;
+    }
+    ::selection { background: rgba(37, 99, 235, 0.22); }
+    :root[data-theme="dark"] ::selection { background: rgba(96, 165, 250, 0.32); }
+
+    /* ---- backdrop ---- */
+    .backdrop, .spotlight {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      overflow: hidden;
+    }
+    .blob {
+      position: absolute;
+      border-radius: 50%;
+      background: radial-gradient(circle, var(--c) 0%, transparent 64%);
+      opacity: var(--blob-o);
+      animation: drift var(--dur, 26s) ease-in-out infinite alternate;
+      will-change: transform;
+    }
+    .b1 { top: -30vmax; left: -20vmax; width: 78vmax; height: 78vmax; --c: var(--blob-1); --dur: 24s; }
+    .b2 { top: -24vmax; right: -32vmax; width: 72vmax; height: 72vmax; --c: var(--blob-2); --dur: 31s; animation-direction: alternate-reverse; }
+    .b3 { bottom: -42vmax; left: 6vmax; width: 68vmax; height: 68vmax; --c: var(--blob-3); --dur: 28s; }
+    @keyframes drift {
+      from { transform: translate3d(-4%, -3%, 0) scale(1); }
+      to { transform: translate3d(5%, 4%, 0) scale(1.12); }
+    }
+    .backdrop::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      opacity: 0.05;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    }
+    .spotlight {
+      width: 760px;
+      height: 760px;
+      inset: auto;
+      left: -380px;
+      top: -380px;
+      border-radius: 50%;
+      background: radial-gradient(circle, var(--spot) 0%, transparent 62%);
+      transform: translate3d(50vw, 35vh, 0);
+      will-change: transform;
+    }
+
+    /* ---- layout ---- */
+    .wrap {
+      width: 100%;
+      max-width: 1160px;
+      margin-inline: auto;
+      padding-inline: clamp(22px, 6vw, 72px);
+    }
+    header, main, footer { position: relative; z-index: 1; }
+    header {
+      display: flex;
+      justify-content: flex-end;
+      align-items: center;
+      padding-top: clamp(18px, 3vh, 30px);
+    }
+    main {
+      flex: 1;
+      display: flex;
+      align-items: center;
+    }
+    .hero {
+      padding-block: clamp(56px, 9vh, 96px) clamp(48px, 7vh, 80px);
+    }
+    footer {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 6px 24px;
+      padding-bottom: clamp(18px, 3vh, 30px);
+      font-size: 0.8rem;
+      color: var(--muted);
+      letter-spacing: 0.01em;
+    }
+    .place { font-family: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, monospace; }
+    .sep { margin-inline: 0.55em; opacity: 0.6; }
+
+    /* ---- theme toggle ---- */
+    .theme-toggle {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 40px;
+      height: 40px;
+      padding: 0;
+      border: 1px solid var(--line);
+      border-radius: 50%;
+      background: var(--glass);
+      color: var(--fg);
+      cursor: pointer;
+      -webkit-backdrop-filter: blur(10px);
+      backdrop-filter: blur(10px);
+      transition: border-color 0.25s ease, transform 0.25s ease, background-color 0.25s ease;
+    }
+    .theme-toggle:hover { border-color: var(--fg); transform: translateY(-1px); }
+    .theme-toggle svg { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+    .theme-toggle .icon-sun { display: none; }
+    :root[data-theme="dark"] .theme-toggle .icon-sun { display: block; }
+    :root[data-theme="dark"] .theme-toggle .icon-moon { display: none; }
+
+    /* ---- hero ---- */
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.75em;
+      margin: 0 0 clamp(14px, 2.4vh, 26px);
+      font-family: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.78rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+    .eyebrow .dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 0 0 var(--accent);
+      animation: pulse 2.6s ease-out infinite;
+    }
+    @keyframes pulse {
+      0% { box-shadow: 0 0 0 0 rgba(37, 99, 235, 0.4); }
+      70% { box-shadow: 0 0 0 8px rgba(37, 99, 235, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(37, 99, 235, 0); }
+    }
+    h1 {
+      margin: 0;
+      font-size: clamp(3rem, 9.5vw, 7.75rem);
+      font-weight: 700;
+      letter-spacing: -0.045em;
+      line-height: 1.02;
+      white-space: nowrap;
+    }
+    .tagline {
+      margin: clamp(18px, 3vh, 28px) 0 0;
+      max-width: 24ch;
+      font-size: clamp(1.15rem, 2vw, 1.55rem);
+      line-height: 1.55;
+      color: var(--muted);
+      text-wrap: balance;
+    }
+    .links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-top: clamp(28px, 5vh, 48px);
+    }
+    .link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55em;
+      padding: 0.68rem 1.2rem;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: var(--glass);
+      color: var(--fg);
+      font-size: 0.95rem;
+      font-weight: 500;
+      text-decoration: none;
+      -webkit-backdrop-filter: blur(10px);
+      backdrop-filter: blur(10px);
+      transition: border-color 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease;
+    }
+    .link:hover {
+      border-color: var(--fg);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px -12px rgba(0, 0, 0, 0.35);
+    }
+    .link svg {
+      width: 15px;
+      height: 15px;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 1.7;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      opacity: 0.65;
+      transition: transform 0.25s ease, opacity 0.25s ease;
+    }
+    .link:hover svg { transform: translate(2px, -2px); opacity: 1; }
+    a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+    /* ---- entrance ---- */
+    .reveal { animation: rise 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+    .eyebrow.reveal { animation-delay: 0.05s; }
+    h1.reveal { animation-delay: 0.15s; }
+    .tagline.reveal { animation-delay: 0.28s; }
+    .links.reveal { animation-delay: 0.42s; }
+    @keyframes rise {
+      from { opacity: 0; transform: translateY(18px); }
+      to { opacity: 1; transform: none; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .reveal, .blob, .dot { animation: none; }
+      body, .link, .theme-toggle { transition: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="backdrop" aria-hidden="true">
+    <span class="blob b1"></span>
+    <span class="blob b2"></span>
+    <span class="blob b3"></span>
+  </div>
+  <div class="spotlight" id="spotlight" aria-hidden="true"></div>
+
+  <header class="wrap">
+    <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to dark theme">
+      <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.4A8.5 8.5 0 0 1 9.6 3.5a8.5 8.5 0 1 0 10.9 10.9Z"/></svg>
+      <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+    </button>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <p class="eyebrow reveal"><span class="dot" aria-hidden="true"></span>Hi, I'm Jay</p>
+      <h1 class="reveal">Huijie&nbsp;Liu</h1>
+      <p class="tagline reveal">Deep learning, computer vision, and 3D graphics.</p>
+      <nav class="links reveal" aria-label="Links">
+        <a class="link" href="https://github.com/Huijie-Liu" target="_blank" rel="noopener noreferrer">
+          GitHub
+          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 11.5l7-7M5.75 4.5h5.75v5.75"/></svg>
+        </a>
+        <a class="link" href="https://open.spotify.com/user/8tsoedhe3qdlvi0ovenu5y1uu" target="_blank" rel="noopener noreferrer">
+          Spotify
+          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 11.5l7-7M5.75 4.5h5.75v5.75"/></svg>
+        </a>
+      </nav>
+    </section>
+  </main>
+
+  <footer class="wrap">
+    <span class="place">Beijing<span class="sep">·</span><span id="clock">UTC+8</span></span>
+    <span>© <span id="year">2026</span> Huijie Liu</span>
+  </footer>
+
+  <script>
+    (function () {
+      var root = document.documentElement;
+      var btn = document.getElementById('theme-toggle');
+      var meta = document.querySelector('meta[name="theme-color"]');
+
+      function apply(theme) {
+        root.dataset.theme = theme;
+        btn.setAttribute('aria-label', theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme');
+        meta.setAttribute('content', theme === 'dark' ? '#08090b' : '#f7f6f3');
+        try { localStorage.setItem('theme', theme); } catch (e) {}
+      }
+      apply(root.dataset.theme || 'light');
+      btn.addEventListener('click', function () {
+        apply(root.dataset.theme === 'dark' ? 'light' : 'dark');
+      });
+
+      // Beijing local time
+      var clock = document.getElementById('clock');
+      try {
+        var fmt = new Intl.DateTimeFormat('en-GB', { hour: '2-digit', minute: '2-digit', hour12: false, timeZone: 'Asia/Shanghai' });
+        var tick = function () { clock.textContent = fmt.format(new Date()); };
+        tick();
+        setInterval(tick, 15000);
+      } catch (e) {}
+
+      document.getElementById('year').textContent = new Date().getFullYear();
+
+      // subtle pointer spotlight (mouse only, respects reduced motion)
+      var spot = document.getElementById('spotlight');
+      var fine = window.matchMedia && matchMedia('(pointer: fine)').matches;
+      var calm = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (fine && !calm) {
+        var tx = innerWidth * 0.5, ty = innerHeight * 0.35, x = tx, y = ty, raf = 0;
+        var loop = function () {
+          x += (tx - x) * 0.08;
+          y += (ty - y) * 0.08;
+          spot.style.transform = 'translate3d(' + x + 'px,' + y + 'px,0)';
+          if (Math.abs(tx - x) > 0.5 || Math.abs(ty - y) > 0.5) {
+            raf = requestAnimationFrame(loop);
+          } else {
+            raf = 0;
+          }
+        };
+        addEventListener('pointermove', function (e) {
+          if (e.pointerType !== 'mouse') return;
+          tx = e.clientX; ty = e.clientY;
+          if (!raf) raf = requestAnimationFrame(loop);
+        }, { passive: true });
+        spot.style.transform = 'translate3d(' + x + 'px,' + y + 'px,0)';
+      }
+    })();
+  </script>
+</body>
+</html>
