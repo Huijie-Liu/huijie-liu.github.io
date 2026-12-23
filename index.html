@@ -77,6 +77,12 @@
       font-size: clamp(1rem, 1.6vw, 1.15rem);
       color: var(--muted);
     }
+    .work-days {
+      margin: 1rem 0 0;
+      font-size: 0.9rem;
+      color: var(--muted);
+      font-variant-numeric: tabular-nums;
+    }
     .links {
       display: flex;
       flex-wrap: wrap;
@@ -117,6 +123,7 @@
       <p class="eyebrow">Hi, I'm</p>
       <h1>Jay</h1>
       <p class="tagline">Deep learning, computer vision, 3D graphics, and autonomous driving.</p>
+      <p class="work-days" lang="zh-CN">上班 <span id="work-days">—</span> 天...</p>
       <nav class="links" aria-label="Links">
         <a href="https://github.com/Huijie-Liu" target="_blank" rel="noopener noreferrer">GitHub</a>
         <a href="https://music.apple.com/cn/playlist/favorite-songs/pl.u-pZU5MKBol" target="_blank" rel="noopener noreferrer">Apple Music</a>
@@ -133,9 +140,20 @@
     (function () {
       // Beijing local time
       var clock = document.getElementById('clock');
+      var workDays = document.getElementById('work-days');
+      var startDate = Date.UTC(2026, 6, 13);
       try {
         var fmt = new Intl.DateTimeFormat('en-GB', { hour: '2-digit', minute: '2-digit', hour12: false, timeZone: 'Asia/Shanghai' });
-        var tick = function () { clock.textContent = fmt.format(new Date()); };
+        var dateFmt = new Intl.DateTimeFormat('en-GB', { year: 'numeric', month: 'numeric', day: 'numeric', timeZone: 'Asia/Shanghai' });
+        var tick = function () {
+          var now = new Date();
+          clock.textContent = fmt.format(now);
+          var parts = Object.fromEntries(dateFmt.formatToParts(now).map(function (part) {
+            return [part.type, part.value];
+          }));
+          var today = Date.UTC(Number(parts.year), Number(parts.month) - 1, Number(parts.day));
+          workDays.textContent = Math.max(0, Math.floor((today - startDate) / 86400000));
+        };
         tick();
         setInterval(tick, 15000);
       } catch (e) {}
