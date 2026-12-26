@@ -11,7 +11,7 @@ Huijie Liu (Jay) 的个人主页 —— 一个手写的极简单页，无框架�
 ├── index.html        # 主页（样式与脚本全部内联）
 ├── 404.html          # 404 页
 ├── favicon.svg / favicon.ico / favicon-*.png / apple-touch-icon.png / android-chrome-*.png
-│                     # 极简 J 图标（#2563EB 蓝底 + 白色圆头 J 笔画）
+│                     # 蓝底白色无衬线 J 字母标志
 ├── site.webmanifest  # PWA 图标配置
 └── .gitignore
 ```
